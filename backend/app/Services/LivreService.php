@@ -27,4 +27,9 @@ class LivreService
         $livre->update($data);
         return $livre->fresh();
     }
+
+    public function delete(Livre $livre): void
+    {
+        $livre->delete();
+    }
 }
