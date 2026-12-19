@@ -14,7 +14,34 @@
 
         <div id="messages"></div>
 
-        <!-- FORMULAIRE_AJOUT -->
+        <div class="card mb-4">
+            <div class="card-header">Ajouter un livre</div>
+            <div class="card-body">
+                <form id="form-ajout" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="ajout-titre">Titre</label>
+                            <input class="form-control" id="ajout-titre">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="ajout-auteur">Auteur</label>
+                            <input class="form-control" id="ajout-auteur">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" for="ajout-prix">Prix</label>
+                            <input class="form-control" id="ajout-prix" type="number" step="0.01">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" for="ajout-quantite">Quantité</label>
+                            <input class="form-control" id="ajout-quantite" type="number" step="1">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Ajouter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
 
         <table class="table table-striped table-bordered bg-white">
             <thead class="table-dark">
@@ -30,12 +57,52 @@
             <tbody id="livres-body"></tbody>
         </table>
 
-        <!-- MODAL_MODIFICATION -->
+        <!-- ===== MODIFICATION : fenêtre (modal) de modification ===== -->
+
+        <div class="modal fade" id="modal-modification" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="form-modification" novalidate>
+                        <div class="modal-header">
+                            <h5 class="modal-title">Modifier le livre</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="erreurs-modif"></div>
+                            <input type="hidden" id="modif-id">
+                            <div class="mb-3">
+                                <label class="form-label" for="modif-titre">Titre</label>
+                                <input class="form-control" id="modif-titre">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="modif-auteur">Auteur</label>
+                                <input class="form-control" id="modif-auteur">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="modif-prix">Prix</label>
+                                <input class="form-control" id="modif-prix" type="number" step="0.01">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label" for="modif-quantite">Quantité</label>
+                                <input class="form-control" id="modif-quantite" type="number" step="1">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- ===== FIN MODIFICATION : fenêtre (modal) ===== -->
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/liste.js"></script>
-    <!-- SCRIPTS_FONCTIONNALITES -->
+    <script src="js/ajout.js"></script>
+    <script src="js/modification.js"></script>
+    <script src="js/suppression.js"></script>
 </body>
 
 </html>
