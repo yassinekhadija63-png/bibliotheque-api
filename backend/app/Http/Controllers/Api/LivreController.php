@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\LivreResource;
 use App\Services\LivreService;
+use App\Http\Requests\StoreLivreRequest;
 
 class LivreController extends Controller
 {
@@ -25,6 +26,15 @@ class LivreController extends Controller
         }
 
         return new LivreResource($livre);
+    }
+
+    public function store(StoreLivreRequest $request)
+    {
+        $livre = $this->service->create($request->validated());
+
+        return (new LivreResource($livre))
+            ->response()
+            ->setStatusCode(201);
     }
 }
 
