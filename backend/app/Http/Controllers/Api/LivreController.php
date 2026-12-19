@@ -5,6 +5,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\LivreResource;
 use App\Services\LivreService;
 use App\Http\Requests\StoreLivreRequest;
+use App\Http\Requests\PatchLivreRequest;
+use App\Http\Requests\UpdateLivreRequest;
 
 class LivreController extends Controller
 {
@@ -35,6 +37,28 @@ class LivreController extends Controller
         return (new LivreResource($livre))
             ->response()
             ->setStatusCode(201);
+    }
+
+    public function update(UpdateLivreRequest $request, int $id)
+    {
+        $livre = $this->service->find($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        return new LivreResource($this->service->update($livre, $request->validated()));
+    }
+
+    public function patch(PatchLivreRequest $request, int $id)
+    {
+        $livre = $this->service->find($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        return new LivreResource($this->service->update($livre, $request->validated()));
     }
 }
 
