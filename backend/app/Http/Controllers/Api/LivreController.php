@@ -60,5 +60,17 @@ class LivreController extends Controller
 
         return new LivreResource($this->service->update($livre, $request->validated()));
     }
+    public function destroy(int $id)
+    {
+        $livre = $this->service->find($id);
+
+        if (!$livre) {
+            return response()->json(['message' => 'Livre introuvable'], 404);
+        }
+
+        $this->service->delete($livre);
+
+        return response()->json(['message' => 'Livre supprimé avec succès'], 200);
+    }
 }
 
